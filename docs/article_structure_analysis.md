@@ -101,6 +101,30 @@ Title → Authors / Affiliations → Abstract → Keywords
 References → Acknowledgments
 ```
 
+## 2.5. Повторная проверка прямо на ScienceDirect
+
+При повторном заходе капча не появилась — страница открылась после обычной перезагрузки, поэтому помощь с капчей не потребовалась. Прямые страницы статей подтвердили структуру, полученную через Europe PMC:
+
+1. **Data driven computer vision oriented image signal processing pipeline configuration** — *Neurocomputing* (Elsevier), DOI [10.1016/j.neucom.2026.134761](https://doi.org/10.1016/j.neucom.2026.134761), [страница статьи](https://www.sciencedirect.com/science/article/pii/S0925231226021594):
+
+```
+Article preview → Abstract → Keywords → Introduction
+→ Traditional ISP pipeline → Dataset preparation → Datasets
+→ Experimental results → Discussion → Conclusion
+→ CRediT authorship contribution statement → Declaration of competing interest → References (42)
+```
+
+2. **Design, modeling, and validation of a computer-vision-enabled 3D-printed soft robotic glove for stroke telerehabilitation** — *iScience* (Elsevier, open access), DOI [10.1016/j.isci.2026.118006](https://doi.org/10.1016/j.isci.2026.118006), [страница статьи](https://www.sciencedirect.com/science/article/pii/S2589004226033894):
+
+```
+Highlights → Summary → Graphical abstract → Keywords → Subject areas
+→ Introduction → Results → Discussion → Resource availability
+→ Acknowledgments → Author contributions → Declaration of interests
+→ Declaration of generative AI … → STAR★Methods → References
+```
+
+Журнал *iScience* использует другой порядок (результаты до раздела методов, STAR Methods в конце). Для статьи о TrendRadar выбран классический вариант журналов *Neurocomputing* / *Image and Vision Computing*: методы до результатов.
+
 ## 3. Общий шаблон (IMRaD в стиле Elsevier)
 
 Все четыре статьи используют одну и ту же логику:
