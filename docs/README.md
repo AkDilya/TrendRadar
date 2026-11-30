@@ -14,3 +14,6 @@ Add new documents here and link them from this index.
 - [ДЗ №5. Отчёт по backend-разработке и интеграции](./hw5_backend_report.md)
 - [ДЗ №6. Отчёт по CI/CD и интеграции сервисов](./hw6_integrations_report.md)
  - [Анализ рынка и аналоги проекта](./market_research.md)
+- [Структура статей Elsevier и шаблон для TrendRadar](./article_structure_analysis.md)
+- [Статья: TrendRadar (английская версия)](./article_trendradar_en.md)
+- [Статья: TrendRadar (русская версия)](./article_trendradar_ru.md)
