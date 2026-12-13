@@ -40,6 +40,46 @@ TECH_SYNONYMS: dict[str, str] = {
     "amd": "Hardware", "intel": "Hardware", "apple": "Hardware",
 }
 
+# Конкретные названия инструментов и проектов (уровень ниже категорий).
+# Используются для поля technologies_raw: категории остаются в technologies
+# для графа и фильтров, а здесь сохраняются реальные имена из заголовка.
+RAW_TERMS: dict[str, str] = {
+    "chatgpt": "ChatGPT", "openai": "OpenAI", "gpt-": "GPT", "claude": "Claude",
+    "codex": "Codex", "gemini": "Gemini", "deepseek": "DeepSeek", "qwen": "Qwen",
+    "llama": "Llama", "mistral": "Mistral", "copilot": "Copilot",
+    "transformers": "Transformers", "huggingface": "Hugging Face",
+    "react": "React", "vue": "Vue", "angular": "Angular", "svelte": "Svelte",
+    "next.js": "Next.js", "node.js": "Node.js", "typescript": "TypeScript",
+    "javascript": "JavaScript", "tailwind": "Tailwind CSS",
+    "django": "Django", "flask": "Flask", "fastapi": "FastAPI",
+    "pandas": "Pandas", "numpy": "NumPy", "python": "Python",
+    "postgresql": "PostgreSQL", "postgres": "PostgreSQL", "mongodb": "MongoDB",
+    "mysql": "MySQL", "sqlite": "SQLite", "redis": "Redis",
+    "clickhouse": "ClickHouse", "duckdb": "DuckDB", "supabase": "Supabase",
+    "kubernetes": "Kubernetes", "k8s": "Kubernetes", "docker": "Docker",
+    "terraform": "Terraform", "ansible": "Ansible", "jenkins": "Jenkins",
+    "github": "GitHub", "gitlab": "GitLab", "linux": "Linux",
+    "android": "Android", "ios": "iOS", "flutter": "Flutter", "swift": "Swift",
+    "kotlin": "Kotlin", "aws": "AWS", "azure": "Azure", "gcp": "GCP",
+    "serverless": "Serverless", "oauth": "OAuth",
+    "nvidia": "NVIDIA", "raspberry": "Raspberry Pi", "arduino": "Arduino",
+    "asml": "ASML", "tsmc": "TSMC", "wifi": "Wi-Fi", "vpn": "VPN", "dns": "DNS",
+}
+
+
+def _extract_raw(title: str) -> list[str]:
+    """Извлекает конкретные имена технологий из заголовка, сохраняя порядок упоминаний."""
+    lower = title.lower()
+    found = [(lower.find(key), name) for key, name in RAW_TERMS.items() if key in lower]
+    found.sort(key=lambda item: item[0])
+    seen: set[str] = set()
+    result = []
+    for _, name in found:
+        if name not in seen:
+            seen.add(name)
+            result.append(name)
+    return result[:5]
+
 
 def _normalize_technologies(technologies: list[str]) -> list[str]:
     if not technologies:
@@ -83,7 +123,10 @@ def _simple_extract(title: str) -> dict[str, Any]:
     for tech, words in keywords.items():
         if any(word in title_lower for word in words):
             technologies.append(tech)
-    return {"technologies": technologies[:3], "sentiment": "neutral", "category": "other"}
+    return {
+        "technologies": technologies[:3], "sentiment": "neutral",
+        "category": "other", "technologies_raw": _extract_raw(title),
+    }
 
 
 def _build_prompt(title: str) -> str:
@@ -96,7 +139,7 @@ def _build_prompt(title: str) -> str:
 
 
 def _default_result() -> dict[str, Any]:
-    return {"technologies": [], "sentiment": "neutral", "category": "other"}
+    return {"technologies": [], "sentiment": "neutral", "category": "other", "technologies_raw": []}
 
 
 def _extract_json(raw_text: str) -> dict[str, Any]:
@@ -116,7 +159,10 @@ def _validate_result(parsed: dict[str, Any]) -> dict[str, Any]:
     category = parsed.get("category")
     if category not in VALID_CATEGORIES:
         category = "other"
-    return {"technologies": technologies, "sentiment": sentiment, "category": category}
+    return {
+        "technologies": technologies, "sentiment": sentiment, "category": category,
+        "technologies_raw": parsed.get("technologies_raw") if isinstance(parsed.get("technologies_raw"), list) else [],
+    }
 
 
 def extract_technologies(title: str) -> dict[str, Any]:
@@ -179,5 +225,6 @@ def extract_technologies(title: str) -> dict[str, Any]:
     return {
         "technologies": result_techs,
         "sentiment": sentiment,
-        "category": category
+        "category": category,
+        "technologies_raw": _extract_raw(title),
     }

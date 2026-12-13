@@ -22,6 +22,7 @@ ARTICLE_PROJECTION = {
     "descendants": 1,
     "created_at": 1,
     "technologies": 1,
+    "technologies_raw": 1,
     "category": 1,
     "_id": 0,
 }
@@ -163,10 +164,13 @@ async def compare_technologies(tech: str, days: int = 14) -> dict[str, Any]:
 
 @router.get("/hidden-gems")
 async def get_hidden_gems() -> list[dict[str, Any]]:
-    """«Скрытые жемчужины»: высокий рейтинг (score > 100) при малом числе комментариев (< 5)."""
+    """«Скрытые жемчужины»: score > 100 и менее 20% комментариев от рейтинга."""
+    # Абсолютный порог в 5 комментариев отсекал все статьи: даже у лидеров топа
+    # минимум 8 комментариев. Относительный порог устойчивее к разным шкалам рейтинга.
     query = {
         "score": {"$gt": 100},
-        "descendants": {"$lt": 5},
+        "descendants": {"$gte": 0},
+        "$expr": {"$lt": ["$descendants", {"$multiply": ["$score", 0.2]}]},
     }
 
     cursor = trend_events.find(query, ARTICLE_PROJECTION).sort("score", -1).limit(3)
@@ -250,6 +254,7 @@ async def get_articles_by_technology(
             "descendants": 1,
             "created_at": 1,
             "technologies": 1,
+            "technologies_raw": 1,
             "category": 1,
             "_id": 0,
         },

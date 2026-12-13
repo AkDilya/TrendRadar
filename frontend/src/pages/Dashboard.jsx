@@ -308,15 +308,15 @@ const Dashboard = () => {
             💎 Hidden Gems
           </h3>
           <span className="text-xs text-gray-500 dark:text-gray-400">
-            score &gt; 100 · comments &lt; 5
+            score &gt; 100 · comments &lt; 20% of score
           </span>
         </div>
         <p className="text-sm text-gray-500 dark:text-gray-400 mb-4">
           {loadingGems
             ? "Loading hidden gems..."
             : hiddenGems.length === 0
-              ? "Nothing found yet: we need articles with a score > 100 and fewer than 5 comments."
-              : "High score with almost no discussion — underrated material."}
+              ? "Nothing found yet: we need articles with a score > 100 and fewer than 20% of that score in comments."
+              : "High score with few comments relative to its rating — underrated material."}
         </p>
 
         {hiddenGems.length === 0 ? (
