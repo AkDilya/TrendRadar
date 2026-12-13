@@ -12,6 +12,17 @@
 - **Экспорт:** выгрузка отфильтрованных данных в CSV.
 - **Админ-панель:** скрытая страница со статистикой базы и управлением данными.
 
+## 🖼️ Интерфейс
+
+Итоговый вариант работающего приложения (тёмная тема по умолчанию):
+
+| | |
+|---|---|
+| ![Dashboard](./docs/images/ui_dashboard_final.png) | ![Hidden Gems](./docs/images/ui_hidden_gems_final.png) |
+| ![Explorer](./docs/images/ui_explorer_final.png) | ![Graph](./docs/images/ui_graph_final.png) |
+
+*Dashboard — KPI и тональность; Hidden Gems — статьи с высоким рейтингом и малым числом комментариев; Explorer — поиск и фильтры; Graph — 10 категорий и 34 связи. Подробнее — в [ДЗ №3](./docs/hw3_ui_and_spec.md).*
+
 ## 🛠 Технологический стек
 - **Frontend:** React 18, Vite, Tailwind CSS (CDN), Recharts/Chart.js, Vis-Network.
 - **Backend:** Python, FastAPI, MongoDB (Motor), Pydantic, python-jose.
