@@ -16,5 +16,5 @@ Add new documents here and link them from this index.
  - [Анализ рынка и аналоги проекта](./market_research.md)
 - [Структура статей Elsevier и шаблон для TrendRadar](./article_structure_analysis.md)
 - [Статья: TrendRadar](./article_trendradar_ru.md)
-- [Третья версия статьи (обзорная, с диаграммами)](./article_trendradar_v3.md)
+- [Третья версия статьи (DOCX)](./article_trendradar_v3.docx)
 - [Карточки источников Elsevier для третьей версии](./article_v3_sources.md)
